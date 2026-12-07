@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>童心藝彩 CLD 動態圖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work explainer, recorded into a class deck: calm, exact, one loop at a time
+   IDEA a system-dynamics causal loop diagram that builds itself the way you would draw it on a whiteboard
+   PICTURE the full CLD: one core variable, two reinforcing loops left, two balancing loops right, one external pressure above; a token circles each loop once it closes
+   COLOUR cream paper; teal for R and for +, crimson for B and for −, amber for delay, indigo core
+   TYPE Fredoka for loop names and signs + Noto Sans TC
+   LAYOUT fixed 1920×1080 stage scaled to the window; title top-left, diagram in the middle, caption bar at the foot */
+:root{color-scheme:light;--bg:#f7f1e6;--ink:#2a211b;--soft:#6b5d50;--r:#1e7f6e;--b:#c23a4e;--amber:#d98a1c;--core:#4b4bd6;--card:#fffdf8}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);overflow:hidden;font-family:"Noto Sans TC",Arial,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+#zones .z{transition:opacity .8s}
+#title{position:absolute;left:96px;top:44px}
+#title h1{margin:0;font-size:48px;font-weight:900;line-height:1.1}
+#title p{margin:8px 0 0;font-size:24px;color:var(--soft)}
+#legend{position:absolute;right:96px;top:52px;display:flex;gap:22px;font-size:20px;color:var(--soft);align-items:center}
+#legend i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font:700 20px Fredoka,sans-serif;font-style:normal;margin-right:6px;vertical-align:middle}
+svg#g{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible}
+.node{opacity:0;transition:opacity .45s}
+.node.on{opacity:1}
+.node rect.card{fill:var(--card);stroke-width:3}
+.node .t{font-size:25px;font-weight:700;fill:var(--ink)}
+.node .s{font-size:17px;fill:var(--soft)}
+.edge{fill:none;stroke-width:4;stroke-linecap:round}
+.sign{opacity:0;transition:opacity .3s}
+.sign.on{opacity:1}
+.sign text{font:700 24px Fredoka,sans-serif;fill:#fff}
+.lbl{opacity:0;transition:opacity .5s}
+.lbl.on{opacity:1}
+.lbl text{font:700 34px Fredoka,sans-serif}
+.dim .node,.dim .edge,.dim .sign{opacity:.22}
+.tok{opacity:0}
+#cap{position:absolute;left:96px;right:96px;bottom:40px;min-height:112px;border-radius:24px;background:var(--card);box-shadow:0 2px 0 #00000014,0 0 0 2px #e8dcc7;padding:20px 30px;display:flex;gap:26px;align-items:center;transition:opacity .4s}
+#tag{flex:none;width:96px;height:72px;border-radius:16px;display:grid;place-items:center;color:#fff;font:700 36px Fredoka,sans-serif;background:var(--core)}
+#capT{margin:0;font-size:30px;font-weight:900;line-height:1.3}
+#capS{margin:4px 0 0;font-size:22px;color:var(--soft);line-height:1.45}
+#ctl{position:fixed;right:16px;bottom:16px;display:flex;gap:10px;z-index:5;transition:opacity .3s}
+#ctl.hide{opacity:0;pointer-events:none}
+#ctl button{font:700 16px "Noto Sans TC",sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+#ctl button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+</style>
+<div id="stage">
+<div id="title"><h1>童心藝彩　因果循環圖（CLD）</h1><p>13 個變數｜2 個增強迴路 R＋2 個調節迴路 B＋1 個外部因素</p></div>
+<div id="legend"><span><i style="background:var(--r)">+</i>同向變化</span><span><i style="background:var(--b)">−</i>反向變化</span><span><i style="background:var(--amber)">∥</i>時間延遲</span><span>R：負號偶數　B：負號奇數</span></div>
+<svg id="g" viewBox="0 0 1920 1080" aria-label="童心藝彩系統的因果循環圖">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="context-stroke"/></marker>
+<marker id="arR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#1e7f6e"/></marker>
+<marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#c23a4e"/></marker>
+<marker id="arX" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#6b5d50"/></marker>
+</defs>
+<g id="zones">
+<rect class="z" id="zL" x="70" y="160" width="830" height="760" rx="36" fill="#1e7f6e0f" stroke="#1e7f6e40" stroke-width="2" stroke-dasharray="10 10" opacity="0"/>
+<rect class="z" id="zR" x="1020" y="160" width="830" height="760" rx="36" fill="#c23a4e0d" stroke="#c23a4e40" stroke-width="2" stroke-dasharray="10 10" opacity="0"/>
+</g>
+<g id="edges"></g><g id="signs"></g><g id="lbls"></g><g id="nodes"></g><g id="toks"></g>
+</svg>
+<div id="cap"><div id="tag">CLD</div><div><p id="capT">核心變數：AI 輔助評分使用率</p><p id="capS">教師上傳或拍照畫作、呼叫 Gemini 評分的次數。所有迴路都從這裡出發，也回到這裡。</p></div></div>
+</div>
+<div id="ctl"><button id="replay" type="button">重新播放</button><button id="hideBtn" type="button">隱藏按鈕（H）</button></div>
+
+<script>
+{
+const N={
+ C:[960,520,'AI 輔助評分使用率','上傳或拍照畫作，呼叫 Gemini 評分','#4b4bd6',330],
+ n1:[620,215,'多模態回饋清晰度','優點、下一步建議、雷達圖、語音','#1e7f6e'],
+ n2:[240,345,'學生反思與修正頻率','依建議調整線條、色彩與構圖','#1e7f6e'],
+ n3:[520,470,'作品表現與完成度','四向度表現提升','#1e7f6e'],
+ n4:[620,830,'評分一致性','固定四向度、匿名評分','#1e7f6e'],
+ n5:[250,700,'教師批改效率','快速產出初評與列印報告','#1e7f6e'],
+ n6:[1320,215,'迎合四向度指標','「為分數而畫」','#c23a4e'],
+ n7:[1680,345,'畫風同質化','大膽實驗與個人風格減少','#c23a4e'],
+ n8:[1420,440,'教師對 AI 的信任','認同評分結果符合藝文教學','#d98a1c'],
+ n9:[1420,640,'教師過度依賴 AI','直接採用分數、未人工把關','#c23a4e'],
+ n10:[1690,760,'評分失準未被察覺','AI 誤判未經修正','#c23a4e'],
+ n11:[1330,860,'學生／家長質疑','對分數合理性提出異議','#d98a1c'],
+ X:[960,215,'翻拍光線與操作摩擦','外部因素：色偏、需重複上傳','#6b5d50']
+};
+// [from,to,sign,bend,delay?]
+const L=[
+ {id:'R1',k:'r',name:'多模態即時回饋增強',at:[560,345],
+  e:[['C','n1','+',60],['n1','n2','+',50],['n2','n3','+',40],['n3','C','+',20]],
+  t:'R1 多模態即時回饋增強　（0 個 −，增強迴路）',
+  s:'使用率 ↑ → 回饋更清楚 ↑ → 學生更常反思修正 ↑ → 作品表現 ↑ → 老師更願意使用 ↑　設計意涵：提供具體、即時的回饋'},
+ {id:'R2',k:'r',name:'評分一致性與效率',at:[600,690],
+  e:[['C','n4','+',50],['n4','n5','+',50],['n5','C','+',30]],
+  t:'R2 評分一致性與效率增強　（0 個 −，增強迴路）',
+  s:'使用率 ↑ → 評分更一致 ↑ → 老師批改更有效率 ↑ → 使用率 ↑　設計意涵：固定四向度＋匿名評分'},
+ {id:'B1',k:'b',name:'指標迎合與創造力侵蝕',at:[1360,345],
+  e:[['C','n6','+',60],['n6','n7','+',50],['n7','n8','−',40],['n8','C','+',30,false,.3]],
+  t:'B1 指標迎合與創造力侵蝕　（1 個 −，調節迴路）',
+  s:'使用率 ↑ → 學生為分數而畫 ↑ → 畫風同質化 ↑ → 老師對 AI 的信任 ↓ → 使用率 ↓　設計意涵：AI 分數只作參考'},
+ {id:'B2',k:'b',name:'過度依賴與質疑',at:[1325,762],
+  e:[['C','n9','+',40,false,.66],['n9','n10','+',40],['n10','n11','+',50,true],['n11','C','−',50]],
+  t:'B2 過度依賴與質疑　（1 個 −，調節迴路，含時間延遲）',
+  s:'使用率 ↑ → 老師過度依賴 ↑ → 評分失準未被察覺 ↑ →（一段時間後）學生／家長質疑 ↑ → 使用率 ↓　設計意涵：教師保有最終判斷'},
+ {id:'X',k:'x',name:'',e:[['X','C','−',0]],
+  t:'外部因素：翻拍光線與操作摩擦　（不屬於任何迴路）',
+  s:'教室光線造成色偏、目前沒有資料庫而需重複上傳，都會直接降低使用意願　對策：拍照注意光線；未來加入資料庫'}
+];
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s);
+const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e};
+const stage=$('#stage');
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
+const ro=new ResizeObserver(fit);ro.observe(document.body);fit();
+
+const W=id=>N[id][5]||280, H=76;
+const nodeEls={};
+for(const id in N){const [x,y,t,s,c]=N[id];const w=W(id);
+ const g=mk('g',{class:'node',transform:`translate(${x-w/2},${y-H/2})`},$('#nodes'));
+ mk('rect',{class:'card',width:w,height:H,rx:16,stroke:c,...(id==='X'?{'stroke-dasharray':'10 8'}:{})},g);
+ mk('rect',{x:w/2-30,y:8,width:60,height:6,rx:3,fill:c},g);
+ const a=mk('text',{class:'t',x:w/2,y:42,'text-anchor':'middle'},g);a.textContent=t;
+ const b=mk('text',{class:'s',x:w/2,y:65,'text-anchor':'middle'},g);b.textContent=s;
+ nodeEls[id]=g;}
+
+function edgePt(id,dx,dy){const [x,y]=N[id];const hw=W(id)/2+6,hh=H/2+6;const t=Math.min(hw/Math.abs(dx||1e-6),hh/Math.abs(dy||1e-6));return [x+dx*t,y+dy*t]}
+function q(p0,c,p1,t){const u=1-t;return [u*u*p0[0]+2*u*t*c[0]+t*t*p1[0],u*u*p0[1]+2*u*t*c[1]+t*t*p1[1]]}
+L.forEach(l=>{
+ const ids=l.e.map(x=>x[0]);let area=0;ids.forEach((id,i)=>{const [x1,y1]=N[id],[x2,y2]=N[ids[(i+1)%ids.length]];area+=x1*y2-x2*y1});
+ l.cw=area>0;const out=l.cw?-1:1;
+ l.els=l.e.map(([a,b,sg,mag,delay,st])=>{const bend=(l.k==='x'?0:mag*out);
+ const [ax,ay]=N[a],[bx,by]=N[b];const dx=bx-ax,dy=by-ay,len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len;
+ const m=[(ax+bx)/2+nx*bend,(ay+by)/2+ny*bend];
+ const p0=edgePt(a,m[0]-ax,m[1]-ay),p1=edgePt(b,m[0]-bx,m[1]-by);
+ const col=l.k==='r'?'#1e7f6e':l.k==='b'?'#c23a4e':'#6b5d50';
+ const p=mk('path',{class:'edge',d:`M${p0} Q${m} ${p1}`,stroke:col,'marker-end':`url(#ar${l.k==='r'?'R':l.k==='b'?'B':'X'})`,...(l.k==='x'?{'stroke-dasharray':'12 10'}:{})},$('#edges'));
+ const L0=p.getTotalLength();p.dataset.len=L0;
+ const sp=q(p0,m,p1,st||(delay?.68:.5)),side=bend>=0?1:-1;
+ const sx=sp[0]+nx*24*side,sy=sp[1]+ny*24*side;
+ const sg_=mk('g',{class:'sign',transform:`translate(${sx},${sy})`},$('#signs'));
+ mk('circle',{r:18,fill:sg==='+'?'#1e7f6e':'#c23a4e'},sg_);const tx=mk('text',{y:8,'text-anchor':'middle'},sg_);tx.textContent=sg;
+ if(delay){const dp=q(p0,m,p1,.42);const dpn=q(p0,m,p1,.44);const tx_=dpn[0]-dp[0],ty_=dpn[1]-dp[1],tl=Math.hypot(tx_,ty_);const px=-ty_/tl,py=tx_/tl,ux=tx_/tl,uy=ty_/tl;
+  [-6,6].forEach(o=>{const ln=mk('line',{x1:dp[0]+ux*o-px*16,y1:dp[1]+uy*o-py*16,x2:dp[0]+ux*o+px*16,y2:dp[1]+uy*o+py*16,stroke:'#d98a1c','stroke-width':5,'stroke-linecap':'round'},$('#signs'));ln.classList.add('sign','dl')})}
+ return {p,a,b,sign:sg_};});
+ if(l.at){const g=mk('g',{class:'lbl',transform:`translate(${l.at})`},$('#lbls'));const col=l.k==='r'?'#1e7f6e':'#c23a4e';
+  mk('circle',{r:46,fill:'#fffdf8',stroke:col,'stroke-width':3},g);
+  const arc=mk('path',{d:l.cw?'M -30 -50 A 58 58 0 0 1 30 -50':'M 30 -50 A 58 58 0 0 0 -30 -50',fill:'none',stroke:col,'stroke-width':4,'marker-end':`url(#ar${l.k==='r'?'R':'B'})`},g);
+  const t=mk('text',{y:12,'text-anchor':'middle',fill:col},g);t.textContent=l.id;l.lbl=g;}
+});
+
+let run=0;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function wait(ms,t){await sleep(ms);if(t!==run)throw 0}
+function cap(tag,col,t,s){const c=$('#cap');c.style.opacity=0;setTimeout(()=>{$('#tag').textContent=tag;$('#tag').style.background=col;$('#capT').textContent=t;$('#capS').textContent=s;c.style.opacity=1},350)}
+function reset(){
+ document.querySelectorAll('.node,.sign,.lbl').forEach(e=>e.classList.remove('on'));
+ document.querySelectorAll('.sign.dl').forEach(e=>e.style.opacity=0);
+ document.querySelectorAll('.edge').forEach(p=>{p.getAnimations().forEach(a=>a.cancel());p.style.strokeDasharray=p.dataset.len;p.style.strokeDashoffset=p.dataset.len;p.style.opacity=0});
+ $('#toks').innerHTML='';$('#zL').setAttribute('opacity',0);$('#zR').setAttribute('opacity',0);$('#g').classList.remove('dim');
+ cap('CLD','#4b4bd6','核心變數：AI 輔助評分使用率','教師上傳或拍照畫作、呼叫 Gemini 評分的次數。所有迴路都從這裡出發，也回到這裡。');
+}
+async function draw(p,t){const len=+p.dataset.len;p.style.opacity=1;const a=p.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:750,easing:'ease-in-out',fill:'forwards'});await wait(760,t);a.commitStyles?.();p.style.strokeDasharray=p.classList.contains('dashed')?'':'none';if(p.getAttribute('stroke-dasharray'))p.style.strokeDasharray='12 10';}
+function token(l,loop){
+ const col=l.k==='r'?'#1e7f6e':'#c23a4e';const c=mk('circle',{r:11,fill:col,stroke:'#fffdf8','stroke-width':4},$('#toks'));
+ const segs=l.els.map(e=>e.p),lens=segs.map(p=>+p.dataset.len),tot=lens.reduce((a,b)=>a+b,0);const dur=tot*3.2;let t0=performance.now();
+ const step=n=>{if(!c.isConnected)return;let d=((n-t0)/dur);if(d>=1){if(!loop){c.remove();return}t0=n;d=0}let s=d*tot,i=0;while(i<segs.length-1&&s>lens[i]){s-=lens[i];i++}const pt=segs[i].getPointAtLength(Math.min(s,lens[i]));c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);requestAnimationFrame(step)};
+ requestAnimationFrame(step);}
+async function play(){
+ const t=++run;reset();
+ try{
+  await wait(700,t);nodeEls.C.classList.add('on');await wait(2600,t);
+  for(const l of L){
+   if(l.k==='r')$('#zL').setAttribute('opacity',1);if(l.k==='b')$('#zR').setAttribute('opacity',1);
+   cap(l.id==='X'?'外部':l.id,l.k==='r'?'#1e7f6e':l.k==='b'?'#c23a4e':'#6b5d50',l.t,l.s);
+   await wait(700,t);
+   for(const e of l.els){const tgt=nodeEls[e.b===('C')?e.a:e.b];if(e.a==='X')nodeEls.X.classList.add('on');if(!tgt.classList.contains('on')){tgt.classList.add('on');await wait(350,t)}
+    await draw(e.p,t);e.sign.classList.add('on');
+    if(e.p===l.els.find(x=>x.b==='n11')?.p)document.querySelectorAll('.sign.dl').forEach(d=>d.style.opacity=1);
+    await wait(250,t)}
+   if(l.lbl)l.lbl.classList.add('on');
+   if(l.k!=='x')token(l,false);
+   await wait(l.k==='x'?3200:4400,t);
+  }
+  cap('完成','#2a211b','四個迴路＋一個外部因素，構成系統的完整動態','R1、R2 讓系統越用越好；B1、B2 提醒我們：AI 分數只供參考，最終由教師判斷。');
+  L.filter(l=>l.k!=='x').forEach((l,i)=>setTimeout(()=>{if(t===run)token(l,true)},i*400));
+ }catch(e){}
+}
+$('#replay').addEventListener('click',play);
+$('#hideBtn').addEventListener('click',()=>$('#ctl').classList.add('hide'));
+if(window.self!==window.top)$('#ctl').classList.add('hide');
+addEventListener('keydown',e=>{if(e.key==='h'||e.key==='H')$('#ctl').classList.toggle('hide');if(e.key===' '||e.key==='r'||e.key==='R'){e.preventDefault();play()}});
+document.fonts.ready.then(()=>setTimeout(play,300));
+}
+</script>
+</body>
+</html>

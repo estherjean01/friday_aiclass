@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>童心藝彩 專題說明</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  期末專題的說明頁：清楚、完整、老師一頁就能看完所有元素
+   IDEA   一本攤開的專題手冊，章節順序＝動機 → 多模態介面 → 資料 → 理論 → 技術與 Skill → 限制
+   PICTURE 五個 Skill 的流程圖、CLD 動畫、AI 廚房動畫
+   COLOUR 沿用系統的暖橘色：紙白底、深棕字、橘色主色、琥珀輔色
+   TYPE   思源黑體
+   LAYOUT 頂部章節導覽；桌機兩欄，手機單欄 */
+:root{--bg:#fffaf4;--card:#ffffff;--sand:#fbefe1;--ink:#2a211b;--soft:#5c4f45;--line:#eedcc8;--accent:#d9541f;--amber:#f2a73b;--teal:#1e7f6e;--red:#c23a4e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,4vw);padding-right:max(16px,4vw)}
+section.band{padding-block:clamp(36px,5vw,64px)}
+section.alt{background:var(--sand)}
+h2{font-size:clamp(26px,3.2vw,34px);line-height:1.2;margin:0 0 8px;font-weight:900}
+.lead{color:var(--soft);margin:0 0 24px;max-width:70ch}
+.cite{font-size:14px;color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--ink);color:#fff;font-weight:700}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:#fffaf4ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;gap:16px;min-height:60px}
+.logo{font-weight:900;font-size:18px;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.logo span{color:var(--accent)}
+.nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;color:var(--soft);font-weight:700;font-size:15px;padding:8px 12px;border-radius:10px}
+.nav a:hover{background:var(--sand);color:var(--ink)}
+.back{flex:none;text-decoration:none;background:var(--accent);color:#fff;font-weight:700;padding:10px 16px;border-radius:12px;font-size:15px}
+@media(max-width:700px){.back{display:none}}
+.hero{padding-block:clamp(40px,6vw,72px) clamp(24px,4vw,40px)}
+.hero h1{font-size:clamp(36px,5.4vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:900}
+.hero h1 span{color:var(--accent)}
+.hero p{font-size:18px;color:var(--soft);max-width:62ch;margin:0 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
+</style>
+<header class="top"><div class="wrap topin">
+<a class="logo" href="#">童心藝彩 <span>專題說明</span></a>
+<nav class="nav" aria-label="章節">
+<a href="#motive">動機</a><a href="#ui">多模態介面</a><a href="#data">資料</a><a href="#theory">理論</a><a href="#cld">系統動力學</a><a href="#tech">技術與 Skill</a><a href="#limits">限制</a><a href="#refs">文獻</a>
+</nav>
+<a class="back" href="index.html">← 回到系統</a>
+</div></header>
+
+<div class="wrap hero">
+<h1>童心藝彩：<span>AI 創意圖畫</span><br>輔助評分與儀表板系統</h1>
+<p>國中小藝文教師上傳或拍下學生畫作，系統用多模態生成式 AI 依四個向度評分，產生具體的優點、下一步建議、雷達圖與語音評語。AI 分數只供教師參考，最終評定由教師判斷。</p>
+<div class="chips"><span class="chip">多模態生成式 AI 期末專題</span><span class="chip">5 個 Skill 組成</span><span class="chip">Google Gemini</span><span class="chip">系統動力學分析</span></div>
+</div>
+
+<style>
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:800px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{margin:0 0 6px;font-size:20px}
+.card p{margin:0;color:var(--soft)}
+.goal{margin-top:20px;background:var(--ink);color:#fff;border-radius:18px;padding:20px 24px;font-size:18px;font-weight:700}
+</style>
+<section class="band alt" id="motive"><div class="wrap">
+<h2>動機：藝文課的創造力評量，常常只靠老師的主觀判斷</h2>
+<p class="lead">一個班級幾十張畫，逐張評分與寫評語很花時間，而且容易受到評分者本身的偏好與對學生的既有印象影響。</p>
+<div class="grid3">
+<div class="card"><h3>耗時費力</h3><p>老師要逐張評分、寫評語，學生拿到回饋常常已經過了很久。</p></div>
+<div class="card"><h3>標準不一</h3><p>不同老師、不同時間的評分標準不同，一般評分者的判斷也常不一致（Kaufman et al., 2008）。</p></div>
+<div class="card"><h3>既有印象影響</h3><p>知道是誰的作品時容易產生月暈效應；匿名評分可以減少這種偏誤（Malouff et al., 2014）。</p></div>
+</div>
+<p class="goal">研究目的：開發一套 AI 輔助的兒童畫作評分與回饋系統，提供國中小藝文教師參考，並降低人為偏誤。</p>
+</div></section>
+
+<style>
+.io{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:stretch}
+.io .arrow{display:grid;place-items:center;font-size:32px;color:var(--accent);font-weight:900}
+.io ul{margin:8px 0 0;padding-left:20px}
+.io li{margin:4px 0}
+.mod{font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:6px;background:var(--sand);color:var(--accent)}
+@media(max-width:800px){.io{grid-template-columns:minmax(0,1fr)}.io .arrow{transform:rotate(90deg)}}
+</style>
+<section class="band" id="ui"><div class="wrap">
+<h2>多模態介面：圖片進來，文字、圖表、語音出去</h2>
+<p class="lead">教師端網頁整合三種輸入方式與四種輸出形式，讓分析結果同時能看、能讀、能聽。</p>
+<div class="io">
+<div class="card"><h3>輸入</h3><ul>
+<li>上傳畫作圖片<span class="mod">影像</span></li>
+<li>相機即時拍照<span class="mod">影像</span></li>
+<li>選擇繪畫主題、填寫座號<span class="mod">文字</span></li></ul></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="card"><h3>輸出</h3><ul>
+<li>四向度分數與總分<span class="mod">數值</span></li>
+<li>雷達圖、長條圖<span class="mod">視覺化</span></li>
+<li>稱號、具體優點、下一步建議<span class="mod">文字</span></li>
+<li>語音朗讀評語<span class="mod">語音</span></li>
+<li>可列印的評分報告<span class="mod">文件</span></li></ul></div>
+</div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+pre{background:var(--ink);color:#fbefe1;border-radius:14px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.6;margin:10px 0 0}
+.todo{display:inline-block;background:#fff3cd;color:#7a5200;border-radius:6px;padding:0 8px;font-weight:700}
+</style>
+<section class="band alt" id="data"><div class="wrap">
+<h2>資料：輸入什麼、輸出什麼、怎麼保護</h2>
+<p class="lead">系統不保存學生資料；每次分析只把壓縮後的圖片與主題送給 AI，學生姓名留在本機。</p>
+<div class="two">
+<div class="card"><h3>輸入資料</h3>
+<p>畫作圖片（壓縮至長邊 1024px、白底 JPEG）＋繪畫主題（夏日、海邊、森林、人物、冬季、秋季）。</p>
+<h3 style="margin-top:16px">隱私保護</h3>
+<p>姓名不送 AI（匿名評分）。免費版 Gemini 送出的內容可能被用於改善 Google 產品，因此測試只使用公開範例畫作，不上傳真實學生作品。</p></div>
+<div class="card"><h3>輸出資料（AI 回傳的 JSON）</h3>
+<pre>{
+  "lineSmoothness": 72,
+  "creativity": 85,
+  "themeRelevance": 90,
+  "colorComposition": 78,
+  "badgeTitle": "海風小畫家",
+  "strengths": "海浪筆觸很有動感……",
+  "suggestions": "可以在天空加上幾朵雲……"
+}</pre>
+<p class="cite" style="margin-top:8px">以上為示範資料。總分由程式取四項平均，不由 AI 決定。</p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>初步測試</h3>
+<p style="margin-bottom:12px">以公開範例畫作測試，並以人類評分作為比對基準（參考 Orwig &amp; Beaty, 2026；Patterson et al., 2024）。</p>
+<div class="scroll"><table>
+<tr><th style="width:22%">測試</th><th style="width:48%">做法</th><th>結果</th></tr>
+<tr><td>與人工評分比較</td><td>5～10 張畫作，比較 AI 分數與組員評分</td><td><span class="todo">待填實測結果</span></td></tr>
+<tr><td>評分穩定度</td><td>同一張畫重複評分 3 次，觀察分數變化</td><td><span class="todo">待填實測結果</span></td></tr>
+<tr><td>主題辨識</td><td>上傳與主題無關的圖，看主題契合度是否明顯降低</td><td><span class="todo">待填實測結果</span></td></tr>
+</table></div></div>
+</div></section>
+
+<style>
+.th4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:800px){.th4{grid-template-columns:minmax(0,1fr)}}
+.th4 .card b{color:var(--accent)}
+.frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#f7f1e6}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.fnote{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:14px;color:var(--soft)}
+</style>
+<section class="band" id="theory"><div class="wrap">
+<h2>理論：每個設計都有依據</h2>
+<p class="lead">四個理論面向分別對應到系統的評分向度、匿名設計、AI 的定位與回饋格式。</p>
+<div class="th4">
+<div class="card"><h3>創造力的定義</h3><p>創造力＝新穎＋適切（Runco &amp; Jaeger, 2012）。<br><b>→ 對應「畫作創意度」與「主題契合度」兩個向度</b></p></div>
+<div class="card"><h3>人工評分的偏誤</h3><p>一般評分者評分不一致（Kaufman et al., 2008）；匿名可減少月暈效應（Malouff et al., 2014）。<br><b>→ 固定四向度規準，姓名不送 AI</b></p></div>
+<div class="card"><h3>AI 評創造力的可能與限制</h3><p>AI 能自動評畫作創造力（Patterson et al., 2024；Orwig &amp; Beaty, 2026），但 LLM 評審也有偏誤（Zheng et al., 2023）。<br><b>→ AI 分數只供參考，教師做最終判斷</b></p></div>
+<div class="card"><h3>回饋的價值</h3><p>好的回饋要具體，並指出下一步（Hattie &amp; Timperley, 2007）。<br><b>→ 「具體優點＋下一步建議」，避免空泛讚美</b></p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="cld"><div class="wrap">
+<h2>系統動力學：導入系統後的正反面循環</h2>
+<p class="lead">R1、R2 是我們希望發生的正向循環；B1（學生為分數而畫）與 B2（教師過度依賴 AI）是可能的副作用，也是系統堅持「AI 只供參考」的原因。</p>
+<div class="frame"><iframe src="cld.html" title="因果循環圖動畫" loading="lazy"></iframe></div>
+<div class="fnote"><span>動畫會依序畫出四個迴路與外部因素。</span><a href="cld.html" target="_blank" rel="noopener">全螢幕觀看 ↗</a></div>
+</div></section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;border-top:6px solid var(--c)}
+.sk .n{font-size:28px;font-weight:900;color:var(--c);line-height:1}
+.sk h3{margin:8px 0 2px;font-size:17px}
+.sk code{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.sk ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--soft)}
+.gem{margin:14px 0 0 calc((100% - 48px)/5 + 12px);width:calc((100% - 48px)/5*2 + 12px);text-align:center;background:var(--ink);color:#fff;border-radius:14px;padding:12px;font-weight:700}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.gem{margin:14px 0 0;width:100%}}
+@media(max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}}
+.tech{margin-top:24px}
+</style>
+<section class="band" id="tech"><div class="wrap">
+<h2>技術：5 個 Skill 依序串接成一個系統</h2>
+<p class="lead">每個 Skill 負責一件事，輸出交給下一個 Skill。② 與 ③ 合併為一次 Gemini 呼叫，以節省免費額度。各 Skill 的完整說明在 repo 的 <code>skills/</code> 資料夾（每個 Skill 一份 SKILL.md）。</p>
+<div class="flow">
+<div class="sk" style="--c:#e0a21b"><div class="n">①</div><h3>畫作前處理</h3><code>artwork-intake</code><ul><li>上傳、拍照</li><li>壓縮 1024px</li><li>姓名不送 AI</li></ul></div>
+<div class="sk" style="--c:#d9541f"><div class="n">②</div><h3>四向度評分</h3><code>creativity-scorer</code><ul><li>評分規準</li><li>溫度 0.2</li><li>JSON 回傳</li></ul></div>
+<div class="sk" style="--c:#1e7f6e"><div class="n">③</div><h3>成長回饋</h3><code>growth-feedback</code><ul><li>正向稱號</li><li>具體優點</li><li>下一步建議</li></ul></div>
+<div class="sk" style="--c:#2f7fc0"><div class="n">④</div><h3>儀表板</h3><code>score-dashboard</code><ul><li>四項平均＝總分</li><li>雷達圖、長條圖</li><li>列印報告</li></ul></div>
+<div class="sk" style="--c:#b0518f"><div class="n">⑤</div><h3>語音朗讀</h3><code>voice-reader</code><ul><li>Web Speech API</li><li>zh-TW 語音</li><li>溫和語調</li></ul></div>
+</div>
+<div class="gem">Google Gemini 3.5 Flash-Lite（② ③ 一次呼叫）</div>
+
+<div class="tech scroll"><table>
+<tr><th style="width:24%">Skill</th><th style="width:20%">負責組員</th><th>功能說明</th></tr>
+<tr><td>① artwork-intake</td><td><span class="todo">【姓名】</span></td><td>接收上傳或拍照的畫作，壓縮成適合 AI 分析的圖片，並移除學生姓名（匿名評分）。</td></tr>
+<tr><td>② creativity-scorer</td><td><span class="todo">【姓名】</span></td><td>依線條流暢度、畫作創意度、主題契合度、色彩與構圖，用固定規準評分（0～100）。</td></tr>
+<tr><td>③ growth-feedback</td><td><span class="todo">【姓名】</span></td><td>產生正向稱號、指出畫面元素的具體優點，以及可以馬上嘗試的下一步建議。</td></tr>
+<tr><td>④ score-dashboard</td><td><span class="todo">【姓名】</span></td><td>計算總分、繪製雷達圖與長條圖、顯示回饋卡片，並可列印評分報告。</td></tr>
+<tr><td>⑤ voice-reader</td><td><span class="todo">【姓名】</span></td><td>把稱號、優點與建議組成語音評語，用中文（台灣）語音朗讀給學生聽。</td></tr>
+</table></div>
+
+<div class="tech scroll"><table>
+<tr><th style="width:24%">項目</th><th>技術</th></tr>
+<tr><td>前端</td><td>HTML、Tailwind CSS、Chart.js</td></tr>
+<tr><td>AI 模型</td><td>Google Gemini（gemini-3.5-flash-lite），透過 Gemini API 呼叫</td></tr>
+<tr><td>語音</td><td>Web Speech API（文字轉語音）</td></tr>
+<tr><td>部署</td><td>GitHub＋Vercel</td></tr>
+</table></div>
+
+<h3 style="margin:32px 0 10px;font-size:22px">動畫：5 個 Skill 像調味料一樣依序加入</h3>
+<div class="frame"><iframe src="kitchen.html" title="AI 廚房流程動畫" loading="lazy"></iframe></div>
+<div class="fnote"><span>動畫中的分數與評語為示範資料。</span><a href="kitchen.html" target="_blank" rel="noopener">全螢幕觀看 ↗</a></div>
+</div></section>
+
+<style>
+.lim{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.lim .card h3{font-size:18px}
+ol.refs{margin:0;padding-left:0;list-style:none}
+ol.refs li{padding:10px 0 10px 2em;text-indent:-2em;border-bottom:1px solid var(--line);font-size:15px;overflow-wrap:anywhere}
+footer{background:var(--ink);color:#fbefe1;font-size:14px}
+footer .wrap{padding-block:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:var(--amber)}
+</style>
+<section class="band alt" id="limits"><div class="wrap">
+<h2>限制與倫理：AI 是輔助，不是裁判</h2>
+<div class="lim">
+<div class="card"><h3>AI 也有偏誤</h3><p>AI 不是絕對客觀，與人類判斷可能有落差（Zheng et al., 2023）。</p></div>
+<div class="card"><h3>人機協作</h3><p>分數只供參考，最終由教師判斷（UNESCO, 2023；對應 B1、B2 迴路）。</p></div>
+<div class="card"><h3>隱私保護</h3><p>只用公開範例測試，不上傳真實學生作品；姓名不送 AI。</p></div>
+<div class="card"><h3>額度與服務變動</h3><p>免費額度有限；開發期間曾遇到原服務商停止提供 Gemma 4、額度用完，因此改用 Gemini。</p></div>
+</div>
+</div></section>
+
+<section class="band" id="refs"><div class="wrap">
+<h2>參考文獻</h2>
+<ol class="refs">
+<li>Hattie, J., &amp; Timperley, H. (2007). The power of feedback. <i>Review of Educational Research, 77</i>(1), 81–112.</li>
+<li>Kaufman, J. C., Baer, J., Cole, J. C., &amp; Sexton, J. D. (2008). A comparison of expert and nonexpert raters using the consensual assessment technique. <i>Creativity Research Journal, 20</i>(2), 171–178.</li>
+<li>Malouff, J. M., Stein, S. J., Bothma, L. N., Coulter, K., &amp; Emmerton, A. J. (2014). Preventing halo bias in grading the work of university students. <i>Cogent Psychology, 1</i>(1), Article 988937.</li>
+<li>Orwig, W., &amp; Beaty, R. E. (2026). <i>How LLMs see creativity: Zero-shot scoring of visual creativity with interpretable reasoning</i> (arXiv:2606.29672). arXiv.</li>
+<li>Patterson, J. D., Barbot, B., Lloyd-Cox, J., &amp; Beaty, R. E. (2024). AuDrA: An automated drawing assessment platform for evaluating creativity. <i>Behavior Research Methods, 56</i>(4), 3619–3636.</li>
+<li>Runco, M. A., &amp; Jaeger, G. J. (2012). The standard definition of creativity. <i>Creativity Research Journal, 24</i>(1), 92–96.</li>
+<li>UNESCO. (2023). <i>Guidance for generative AI in education and research</i>. UNESCO.</li>
+<li>Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E. P., Zhang, H., Gonzalez, J. E., &amp; Stoica, I. (2023). Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. <i>Advances in Neural Information Processing Systems, 36</i>.</li>
+</ol>
+</div></section>
+
+<footer><div class="wrap"><span>童心藝彩｜多模態生成式 AI 期末專題</span><a href="index.html">← 回到系統</a></div></footer>
+</body>
+</html>
