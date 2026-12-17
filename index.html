@@ -1,284 +1,860 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-TW" class="h-full">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>童心藝彩 專題說明</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<style>
-/* VOICE  期末專題的說明頁：清楚、完整、老師一頁就能看完所有元素
-   IDEA   一本攤開的專題手冊，章節順序＝動機 → 多模態介面 → 資料 → 理論 → 技術與 Skill → 限制
-   PICTURE 五個 Skill 的流程圖、CLD 動畫、AI 廚房動畫
-   COLOUR 沿用系統的暖橘色：紙白底、深棕字、橘色主色、琥珀輔色
-   TYPE   思源黑體
-   LAYOUT 頂部章節導覽；桌機兩欄，手機單欄 */
-:root{--bg:#fffaf4;--card:#ffffff;--sand:#fbefe1;--ink:#2a211b;--soft:#5c4f45;--line:#eedcc8;--accent:#d9541f;--amber:#f2a73b;--teal:#1e7f6e;--red:#c23a4e}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-a{color:var(--accent)}
-:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,4vw);padding-right:max(16px,4vw)}
-section.band{padding-block:clamp(36px,5vw,64px)}
-section.alt{background:var(--sand)}
-h2{font-size:clamp(26px,3.2vw,34px);line-height:1.2;margin:0 0 8px;font-weight:900}
-.lead{color:var(--soft);margin:0 0 24px;max-width:70ch}
-.cite{font-size:14px;color:var(--soft)}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:var(--ink);color:#fff;font-weight:700}
-.scroll{overflow-x:auto}
-@media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}}
-.stab td{vertical-align:middle}.sbar{height:16px;border-radius:8px;background:#f1e5d4;overflow:hidden}.sbar i{display:block;height:100%;background:#3f8f45;border-radius:8px}.stab td.sv{font-weight:900;text-align:right}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>童心藝彩：AI 創意圖畫輔助評分與儀表板系統</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for Radar & Bar Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: Noto Sans TC -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        art: {
+                            50: '#fdf8f6',
+                            100: '#fbe8e3',
+                            500: '#ff6b4a',
+                            600: '#e8522d',
+                            700: '#c53d1c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-dashboard, #printable-dashboard * {
+                visibility: visible;
+            }
+            #printable-dashboard {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+        .pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
 </head>
-<body>
+<body class="bg-gradient-to-br from-orange-50 via-amber-50 to-rose-50 min-h-full font-sans text-slate-700 flex flex-col selection:bg-amber-200 selection:text-amber-800">
 
-<style>
-.top{position:sticky;top:0;z-index:5;background:#fffaf4ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.topin{display:flex;align-items:center;gap:16px;min-height:60px}
-.logo{font-weight:900;font-size:18px;white-space:nowrap;text-decoration:none;color:var(--ink)}
-.logo span{color:var(--accent)}
-.nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
-.nav a{flex:none;text-decoration:none;color:var(--soft);font-weight:700;font-size:15px;padding:8px 12px;border-radius:10px}
-.nav a:hover{background:var(--sand);color:var(--ink)}
-.back{flex:none;text-decoration:none;background:var(--accent);color:#fff;font-weight:700;padding:10px 16px;border-radius:12px;font-size:15px}
-@media(max-width:700px){.back{display:none}}
-.hero{padding-block:clamp(40px,6vw,72px) clamp(24px,4vw,40px)}
-.hero h1{font-size:clamp(36px,5.4vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:900}
-.hero h1 span{color:var(--accent)}
-.hero p{font-size:18px;color:var(--soft);max-width:62ch;margin:0 0 24px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
-</style>
-<header class="top"><div class="wrap topin">
-<a class="logo" href="#">童心藝彩 <span>專題說明</span></a>
-<nav class="nav" aria-label="章節">
-<a href="#motive">動機</a><a href="#ui">多模態介面</a><a href="#data">資料</a><a href="#theory">理論</a><a href="#cld">系統動力學</a><a href="#tech">技術與 Skill</a><a href="#feedback">使用者回饋</a><a href="#limits">限制</a><a href="#refs">文獻</a>
-</nav>
-<a class="back" href="index.html">← 回到系統</a>
-</div></header>
+    <!-- Toast Notification / Custom Alert Modal -->
+    <div id="toast" class="fixed top-5 right-5 z-50 transform translate-x-[120%] transition-transform duration-300 bg-white border-l-4 border-amber-500 shadow-xl rounded-xl p-4 flex items-center space-x-3 max-w-sm">
+        <div id="toast-icon" class="text-amber-500 text-xl"><i class="fa-solid fa-circle-info"></i></div>
+        <div>
+            <h4 id="toast-title" class="font-bold text-slate-800 text-sm">提示</h4>
+            <p id="toast-msg" class="text-xs text-slate-600">操作訊息內容</p>
+        </div>
+    </div>
 
-<div class="wrap hero">
-<h1>童心藝彩：<span>AI 創意圖畫</span><br>輔助評分與儀表板系統</h1>
-<p>國中小藝文教師上傳或拍下學生畫作，系統用多模態生成式 AI 依四個向度評分，產生具體的優點、下一步建議、雷達圖與語音評語。AI 分數只供教師參考，最終評定由教師判斷。</p>
-<div class="chips"><span class="chip">多模態生成式 AI 期末專題</span><span class="chip">5 個 Skill 組成</span><span class="chip">Google Gemini</span><span class="chip">系統動力學分析</span></div>
-</div>
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md border-b border-orange-100 sticky top-0 z-40 px-6 py-4 shadow-sm">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-gradient-to-tr from-orange-500 to-amber-500 text-white w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg shadow-orange-500/30 text-xl font-black">
+                    <i class="fa-solid fa-palette"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-black bg-gradient-to-r from-orange-600 to-amber-600 bg-clip-text text-transparent">童心藝彩</h1>
+                    <p class="text-xs text-slate-500 font-medium">AI 創意圖畫輔助評分與儀表板系統（國中小藝文專用）</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-3">
+                <!-- BGM Toggle Button -->
+                <a href="about.html" class="bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded-xl text-sm font-bold transition flex items-center space-x-2 shadow-sm">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>專題說明</span>
+                </a>
+                <button id="bgm-toggle" onclick="toggleBGM()" class="bg-amber-100 hover:bg-amber-200 text-amber-800 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center space-x-2 shadow-sm">
+                    <i id="bgm-icon" class="fa-solid fa-volume-xmark"></i>
+                    <span id="bgm-text">開啟藝文音樂</span>
+                </button>
+                <div class="bg-orange-50 text-orange-700 border border-orange-200 px-3 py-1.5 rounded-xl text-xs font-bold flex items-center space-x-1.5">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>降低人為偏誤．提高評分一致性</span>
+                </div>
+            </div>
+        </div>
+    </header>
 
-<style>
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media(max-width:800px){.grid3{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.card h3{margin:0 0 6px;font-size:20px}
-.card p{margin:0;color:var(--soft)}
-.goal{margin-top:20px;background:var(--ink);color:#fff;border-radius:18px;padding:20px 24px;font-size:18px;font-weight:700}
-</style>
-<section class="band alt" id="motive"><div class="wrap">
-<h2>動機：藝文課的創造力評量，常常只靠老師的主觀判斷</h2>
-<p class="lead">一個班級幾十張畫，逐張評分與寫評語很花時間，而且容易受到評分者本身的偏好與對學生的既有印象影響。</p>
-<div class="grid3">
-<div class="card"><h3>耗時費力</h3><p>老師要逐張評分、寫評語，學生拿到回饋常常已經過了很久。</p></div>
-<div class="card"><h3>標準不一</h3><p>不同老師、不同時間的評分標準不同，一般評分者的判斷也常不一致（Kaufman et al., 2008）。</p></div>
-<div class="card"><h3>既有印象影響</h3><p>知道是誰的作品時容易產生月暈效應；匿名評分可以減少這種偏誤（Malouff et al., 2014）。</p></div>
-</div>
-<p class="goal">研究目的：開發一套 AI 輔助的兒童畫作評分與回饋系統，提供國中小藝文教師參考，並降低人為偏誤。</p>
-</div></section>
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-grow w-full grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Panel: Input & Controls (col-span-4) -->
+        <div class="lg:col-span-4 space-y-6">
 
-<style>
-.io{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:stretch}
-.io .arrow{display:grid;place-items:center;font-size:32px;color:var(--accent);font-weight:900}
-.io ul{margin:8px 0 0;padding-left:20px}
-.io li{margin:4px 0}
-.mod{font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:6px;background:var(--sand);color:var(--accent)}
-@media(max-width:800px){.io{grid-template-columns:minmax(0,1fr)}.io .arrow{transform:rotate(90deg)}}
-</style>
-<section class="band" id="ui"><div class="wrap">
-<h2>多模態介面：圖片進來，文字、圖表、語音出去</h2>
-<p class="lead">教師端網頁整合三種輸入方式與四種輸出形式，讓分析結果同時能看、能讀、能聽。</p>
-<div class="io">
-<div class="card"><h3>輸入</h3><ul>
-<li>上傳畫作圖片<span class="mod">影像</span></li>
-<li>相機即時拍照<span class="mod">影像</span></li>
-<li>選擇繪畫主題、填寫座號<span class="mod">文字</span></li></ul></div>
-<div class="arrow" aria-hidden="true">→</div>
-<div class="card"><h3>輸出</h3><ul>
-<li>四向度分數與總分<span class="mod">數值</span></li>
-<li>雷達圖、長條圖<span class="mod">視覺化</span></li>
-<li>稱號、具體優點、下一步建議<span class="mod">文字</span></li>
-<li>語音朗讀評語<span class="mod">語音</span></li>
-<li>可列印的評分報告<span class="mod">文件</span></li></ul></div>
-</div>
-</div></section>
+            <!-- AI Connection Card -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-6 shadow-xl shadow-orange-500/5 border border-orange-100">
+                <h3 class="text-base font-bold text-slate-800 mb-4 flex items-center space-x-2">
+                    <i class="fa-solid fa-key text-orange-500"></i>
+                    <span>AI 連線設定</span>
+                </h3>
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">Gemini API Key</label>
+                    <input type="password" id="hf-token" placeholder="請貼上 AIza 開頭的 API Key" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/50 bg-slate-50">
+                    <label class="flex items-center space-x-2 text-xs text-slate-500 cursor-pointer pt-1">
+                        <input type="checkbox" id="remember-token" class="accent-orange-500">
+                        <span>在這台電腦記住 API Key（公用電腦請勿勾選）</span>
+                    </label>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">使用模型：Google Gemini（gemini-3.5-flash-lite）。API Key 可在 <a href="https://aistudio.google.com/apikey" target="_blank" class="text-orange-600 underline">Google AI Studio</a> 免費申請。</p>
+                </div>
+            </div>
+            
+            <!-- Student / Artwork Meta Card -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-6 shadow-xl shadow-orange-500/5 border border-orange-100">
+                <h3 class="text-base font-bold text-slate-800 mb-4 flex items-center space-x-2">
+                    <i class="fa-solid fa-user-pen text-orange-500"></i>
+                    <span>作品基本資訊</span>
+                </h3>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">學生姓名或座號</label>
+                        <input type="text" id="student-name" placeholder="例如：五年三班 12號 王小明" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/50 bg-slate-50">
+                        <p class="text-[11px] text-slate-400 mt-1"><i class="fa-solid fa-user-shield mr-1"></i>姓名只顯示在報告上，不會傳送給 AI（匿名評分）。</p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">繪畫主題選擇</label>
+                        <select id="art-topic" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/50 bg-slate-50 font-medium">
+                            <option value="夏日">☀️ 夏日 (Summer)</option>
+                            <option value="海邊">🌊 海邊 (Beach)</option>
+                            <option value="森林">🌲 森林 (Forest)</option>
+                            <option value="人物">👤 人物 (Portrait / Character)</option>
+                            <option value="冬季">⛄ 冬季 (Winter)</option>
+                            <option value="秋季">🍁 秋季 (Autumn)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
 
-<style>
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
-pre{background:var(--ink);color:#fbefe1;border-radius:14px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.6;margin:10px 0 0}
-.todo{display:inline-block;background:#fff3cd;color:#7a5200;border-radius:6px;padding:0 8px;font-weight:700}
-</style>
-<section class="band alt" id="data"><div class="wrap">
-<h2>資料：輸入什麼、輸出什麼、怎麼保護</h2>
-<p class="lead">系統不保存學生資料；每次分析只把壓縮後的圖片與主題送給 AI，學生姓名留在本機。</p>
-<div class="two">
-<div class="card"><h3>輸入資料</h3>
-<p>畫作圖片（壓縮至長邊 1024px、白底 JPEG）＋繪畫主題（夏日、海邊、森林、人物、冬季、秋季）。</p>
-<h3 style="margin-top:16px">隱私保護</h3>
-<p>姓名不送 AI（匿名評分）。免費版 Gemini 送出的內容可能被用於改善 Google 產品，因此測試只使用公開範例畫作，不上傳真實學生作品。</p></div>
-<div class="card"><h3>輸出資料（AI 回傳的 JSON）</h3>
-<pre>{
-  "lineSmoothness": 72,
-  "creativity": 85,
-  "themeRelevance": 90,
-  "colorComposition": 78,
-  "badgeTitle": "海風小畫家",
-  "strengths": "海浪筆觸很有動感……",
-  "suggestions": "可以在天空加上幾朵雲……"
-}</pre>
-<p class="cite" style="margin-top:8px">以上為示範資料。總分由程式取四項平均，不由 AI 決定。</p></div>
-</div>
-</div></section>
+            <!-- Image Upload & Camera Capture Card -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-6 shadow-xl shadow-orange-500/5 border border-orange-100">
+                <h3 class="text-base font-bold text-slate-800 mb-4 flex items-center space-x-2">
+                    <i class="fa-solid fa-camera-retro text-orange-500"></i>
+                    <span>畫作上傳或拍照</span>
+                </h3>
+                
+                <!-- Upload Dropzone -->
+                <div id="dropzone" class="border-2 border-dashed border-orange-200 hover:border-orange-400 bg-orange-50/50 rounded-2xl p-6 text-center cursor-pointer transition relative group overflow-hidden">
+                    <input type="file" id="file-input" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer z-10" onchange="handleFileSelect(event)">
+                    <div id="upload-prompt" class="space-y-3">
+                        <div class="w-14 h-14 bg-white rounded-2xl mx-auto flex items-center justify-center text-orange-500 shadow-md group-hover:scale-110 transition">
+                            <i class="fa-solid fa-cloud-arrow-up text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-700">點擊或拖放畫作至此處</p>
+                            <p class="text-xs text-slate-400 mt-0.5">支援 JPG, PNG, WEBP</p>
+                        </div>
+                    </div>
+                    <!-- Preview Image -->
+                    <div id="preview-container" class="hidden relative">
+                        <img id="image-preview" src="#" alt="畫作預覽" class="max-h-56 mx-auto rounded-xl object-contain shadow-md">
+                        <button type="button" onclick="clearImage(event)" class="absolute top-2 right-2 z-20 bg-red-500 hover:bg-red-600 text-white w-8 h-8 rounded-full flex items-center justify-center text-xs shadow-lg transition">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
 
-<style>
-.th4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-@media(max-width:800px){.th4{grid-template-columns:minmax(0,1fr)}}
-.th4 .card b{color:var(--accent)}
-.frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#f7f1e6}
-.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.fnote{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:14px;color:var(--soft)}
-</style>
-<style>
-.rtab th:nth-child(1){width:19%}.rtab th:nth-child(2){width:41%}
-.rtab tr.grp td{background:color-mix(in srgb,var(--c) 12%,#fff);font-weight:900;font-size:17px;border-left:6px solid var(--c)}
-.rtab .gno{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--c);color:#fff;margin-right:10px;font-size:15px}
-.rtab td.rname{font-weight:700;border-left:6px solid color-mix(in srgb,var(--c) 35%,transparent)}
-.rtab td.use b{color:var(--c)}
-@media(max-width:700px){.rtab th:nth-child(1),.rtab th:nth-child(2){width:auto}}
-</style>
-<section class="band" id="theory"><div class="wrap">
-<h2>理論：每個設計都有依據</h2>
-<p class="lead">四個理論面向分別決定了系統的評分向度、匿名設計、AI 的定位與回饋格式。先看動畫掌握全貌，再看下表每篇文獻的重點與我們用在哪裡。</p>
-<div class="frame"><iframe src="theory.html" title="理論到設計動畫" loading="lazy"></iframe></div>
-<div class="fnote"><span>動畫會依序說明四個理論如何對應到評分報告的各部分（畫面為示範資料）。</span><a href="theory.html" target="_blank" rel="noopener">全螢幕觀看 ↗</a></div>
-<h3 style="margin:36px 0 12px;font-size:22px">文獻重點與系統應用對照</h3>
-<div class="scroll"><table class="rtab">
-<tr><th>文獻</th><th>這篇文獻說了什麼</th><th>我們用在哪裡</th></tr>
-<tr class="grp" style="--c:#d8901a"><td colspan="3"><span class="gno">1</span>創造力的定義</td></tr>
-<tr style="--c:#d8901a"><td class="rname">Runco &amp; Jaeger (2012)</td><td>創造力的標準定義：作品要同時具備「新穎」（原創、不一樣）和「適切」（有效、符合目的），兩者缺一不可。</td><td class="use"><b>② 四向度評分</b>：把「新穎」變成「畫作創意度」，把「適切」變成「主題契合度」。</td></tr>
-<tr class="grp" style="--c:#c8423a"><td colspan="3"><span class="gno">2</span>人工評分的偏誤</td></tr>
-<tr style="--c:#c8423a"><td class="rname">Kaufman et al. (2008)</td><td>比較專家與一般評分者，發現非專家的評分彼此一致性較低，評分結果容易因人而異。</td><td class="use"><b>② 四向度評分</b>：每個向度都有固定的 90／75／60 分級描述，AI 溫度設為 0.2，讓同一張畫的分數盡量穩定。</td></tr>
-<tr style="--c:#c8423a"><td class="rname">Malouff et al. (2014)</td><td>評分者若知道學生是誰，容易被先前印象影響（月暈效應）；匿名評分可以減少這種偏誤。</td><td class="use"><b>① 畫作前處理</b>：只把畫作和主題送給 AI，學生姓名留在本機，不傳給 AI。</td></tr>
-<tr class="grp" style="--c:#2c7fb8"><td colspan="3"><span class="gno">3</span>AI 評創造力的可能與限制</td></tr>
-<tr style="--c:#2c7fb8"><td class="rname">Patterson et al. (2024)</td><td>提出 AuDrA 平台，用深度學習自動評分畫作的創造力，結果與人工評分有相當的一致性。</td><td class="use"><b>整體構想</b>：證明「用 AI 評畫作創造力」是可行的，是本系統的出發點。</td></tr>
-<tr style="--c:#2c7fb8"><td class="rname">Orwig &amp; Beaty (2026)</td><td>多模態大型語言模型不需要事先訓練（zero-shot），就能評分視覺創造力，還能說明評分理由。</td><td class="use"><b>② 四向度評分</b>：直接用 Gemini 評分，不另外訓練模型，並要求每個向度附上評分說明。</td></tr>
-<tr style="--c:#2c7fb8"><td class="rname">Zheng et al. (2023)</td><td>LLM 當評審和人類判斷相當接近，但也有偏誤，例如偏好較長的回答、受順序影響。</td><td class="use"><b>④ 儀表板</b>：總分由程式計算四項平均，不讓 AI 自己算；畫面標示 AI 分數只供參考，教師做最終判斷。</td></tr>
-<tr style="--c:#2c7fb8"><td class="rname">UNESCO (2023)</td><td>教育使用生成式 AI 要以人為本，保障師生的自主判斷，並保護資料與隱私。</td><td class="use"><b>整體原則</b>：教師保有最終決定權；系統不儲存學生資料，測試只用公開範例畫作。</td></tr>
-<tr class="grp" style="--c:#3f8f45"><td colspan="3"><span class="gno">4</span>回饋的價值</td></tr>
-<tr style="--c:#3f8f45"><td class="rname">Hattie &amp; Timperley (2007)</td><td>有效的回饋要回答三個問題：目標是什麼、現在做得如何、下一步怎麼做；只稱讚「你好棒」的效果很有限。</td><td class="use"><b>③ 成長回饋</b>：固定輸出「具體優點＋下一步建議」，避免空泛讚美；<b>⑤ 語音朗讀</b>讓低年級學生也聽得懂。</td></tr>
-</table></div>
-</div></section>
+                <!-- Camera Action Button -->
+                <div class="mt-4 flex gap-2">
+                    <button type="button" onclick="openCameraModal()" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white py-3 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center space-x-2 shadow-md shadow-amber-500/20">
+                        <i class="fa-solid fa-camera"></i>
+                        <span>使用相機拍照</span>
+                    </button>
+                </div>
+            </div>
 
-<section class="band alt" id="cld"><div class="wrap">
-<h2>系統動力學：導入系統後的正反面循環</h2>
-<p class="lead">R1、R2 是我們希望發生的正向循環；B1（學生為分數而畫）與 B2（教師過度依賴 AI）是可能的副作用，也是系統堅持「AI 只供參考」的原因。</p>
-<div class="frame"><iframe src="cld.html" title="因果循環圖動畫" loading="lazy"></iframe></div>
-<div class="fnote"><span>動畫會依序畫出四個迴路與外部因素。</span><a href="cld.html" target="_blank" rel="noopener">全螢幕觀看 ↗</a></div>
-</div></section>
+            <!-- Analysis Trigger Button -->
+            <button onclick="startAIEvaluation()" id="analyze-btn" class="w-full bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 disabled:from-slate-400 disabled:to-slate-400 disabled:cursor-not-allowed text-white font-bold py-4 px-6 rounded-2xl shadow-xl shadow-orange-500/30 transition transform hover:-translate-y-0.5 flex items-center justify-center space-x-3 text-base">
+                <i class="fa-solid fa-wand-magic-sparkles text-xl"></i>
+                <span id="analyze-btn-text">開始 AI 輔助評分與分析</span>
+            </button>
 
-<style>
-.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
-.sk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;border-top:6px solid var(--c)}
-.sk .n{font-size:28px;font-weight:900;color:var(--c);line-height:1}
-.sk h3{margin:8px 0 2px;font-size:17px}
-.sk code{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
-.sk ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--soft)}
-.gem{margin:14px 0 0 calc((100% - 48px)/5 + 12px);width:calc((100% - 48px)/5*2 + 12px);text-align:center;background:var(--ink);color:#fff;border-radius:14px;padding:12px;font-weight:700}
-@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.gem{margin:14px 0 0;width:100%}}
-@media(max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}}
-.tech{margin-top:24px}
-</style>
-<section class="band" id="tech"><div class="wrap">
-<h2>技術：5 個 Skill 依序串接成一個系統</h2>
-<p class="lead">每個 Skill 負責一件事，輸出交給下一個 Skill。② 與 ③ 合併為一次 Gemini 呼叫，以節省免費額度。各 Skill 的完整說明在 repo 的 <code>skills/</code> 資料夾（每個 Skill 一份 SKILL.md）。</p>
-<div class="flow">
-<div class="sk" style="--c:#e0a21b"><div class="n">①</div><h3>畫作前處理</h3><code>artwork-intake</code><ul><li>上傳、拍照</li><li>壓縮 1024px</li><li>姓名不送 AI</li></ul></div>
-<div class="sk" style="--c:#d9541f"><div class="n">②</div><h3>四向度評分</h3><code>creativity-scorer</code><ul><li>評分規準</li><li>溫度 0.2</li><li>JSON 回傳</li></ul></div>
-<div class="sk" style="--c:#1e7f6e"><div class="n">③</div><h3>成長回饋</h3><code>growth-feedback</code><ul><li>正向稱號</li><li>具體優點</li><li>下一步建議</li></ul></div>
-<div class="sk" style="--c:#2f7fc0"><div class="n">④</div><h3>儀表板</h3><code>score-dashboard</code><ul><li>四項平均＝總分</li><li>雷達圖、長條圖</li><li>列印報告</li></ul></div>
-<div class="sk" style="--c:#b0518f"><div class="n">⑤</div><h3>語音朗讀</h3><code>voice-reader</code><ul><li>Web Speech API</li><li>zh-TW 語音</li><li>溫和語調</li></ul></div>
-</div>
-<div class="gem">Google Gemini 3.5 Flash-Lite（② ③ 一次呼叫）</div>
+        </div>
 
-<div class="tech scroll"><table>
-<tr><th style="width:24%">Skill</th><th style="width:20%">負責組員</th><th>功能說明</th></tr>
-<tr><td>① artwork-intake</td><td><span class="todo">【姓名】</span></td><td>接收上傳或拍照的畫作，壓縮成適合 AI 分析的圖片，並移除學生姓名（匿名評分）。</td></tr>
-<tr><td>② creativity-scorer</td><td><span class="todo">【姓名】</span></td><td>依線條流暢度、畫作創意度、主題契合度、色彩與構圖，用固定規準評分（0～100）。</td></tr>
-<tr><td>③ growth-feedback</td><td><span class="todo">【姓名】</span></td><td>產生正向稱號、指出畫面元素的具體優點，以及可以馬上嘗試的下一步建議。</td></tr>
-<tr><td>④ score-dashboard</td><td><span class="todo">【姓名】</span></td><td>計算總分、繪製雷達圖與長條圖、顯示回饋卡片，並可列印評分報告。</td></tr>
-<tr><td>⑤ voice-reader</td><td><span class="todo">【姓名】</span></td><td>把稱號、優點與建議組成語音評語，用中文（台灣）語音朗讀給學生聽。</td></tr>
-</table></div>
+        <!-- Right Panel: Dashboard (col-span-8) -->
+        <div class="lg:col-span-8 space-y-6">
+            
+            <!-- Empty / Initial State -->
+            <div id="empty-state" class="bg-white/90 backdrop-blur-sm rounded-3xl p-12 text-center shadow-xl shadow-orange-500/5 border border-orange-100 flex flex-col items-center justify-center min-h-[500px]">
+                <div class="w-24 h-24 bg-orange-100 text-orange-500 rounded-full flex items-center justify-center text-4xl mb-6 shadow-inner animate-bounce">
+                    <i class="fa-solid fa-paintbrush"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800 mb-2">尚無評分分析結果</h3>
+                <p class="text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
+                    請於左側輸入 Gemini API Key、選擇繪畫主題並上傳學生畫作（或使用相機拍照），接著點擊「開始 AI 輔助評分與分析」，即可產生四向度評分儀表板與回饋建議。
+                </p>
+            </div>
 
-<div class="tech scroll"><table>
-<tr><th style="width:24%">項目</th><th>技術</th></tr>
-<tr><td>前端</td><td>HTML、Tailwind CSS、Chart.js</td></tr>
-<tr><td>AI 模型</td><td>Google Gemini（gemini-3.5-flash-lite），透過 Gemini API 呼叫</td></tr>
-<tr><td>語音</td><td>Web Speech API（文字轉語音）</td></tr>
-<tr><td>部署</td><td>GitHub＋Vercel</td></tr>
-</table></div>
+            <!-- Loading State -->
+            <div id="loading-state" class="hidden bg-white/90 backdrop-blur-sm rounded-3xl p-12 text-center shadow-xl shadow-orange-500/5 border border-orange-100 flex flex-col items-center justify-center min-h-[500px]">
+                <div class="relative w-24 h-24 mb-6">
+                    <div class="absolute inset-0 rounded-full border-4 border-orange-200"></div>
+                    <div class="absolute inset-0 rounded-full border-4 border-orange-600 border-t-transparent animate-spin"></div>
+                    <div class="absolute inset-0 flex items-center justify-center text-orange-600 text-2xl">
+                        <i class="fa-solid fa-brain animate-pulse"></i>
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800 mb-2" id="loading-status-text">AI 正在解析畫作中...</h3>
+                <p class="text-xs text-slate-400">多模態大型語言模型正依四個向度分析畫作，約需 10～30 秒，請稍候</p>
+            </div>
 
-<h3 style="margin:32px 0 10px;font-size:22px">動畫：5 個 Skill 像調味料一樣依序加入</h3>
-<div class="frame"><iframe src="kitchen.html" title="AI 廚房流程動畫" loading="lazy"></iframe></div>
-<div class="fnote"><span>動畫中的分數與評語為示範資料。</span><a href="kitchen.html" target="_blank" rel="noopener">全螢幕觀看 ↗</a></div>
-</div></section>
+            <!-- Dashboard Results Container -->
+            <div id="dashboard-container" class="hidden space-y-6">
+                
+                <!-- Printable Wrapper -->
+                <div id="printable-dashboard" class="space-y-6">
+                    
+                    <!-- Top Summary Header Card -->
+                    <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-6 shadow-xl shadow-orange-500/5 border border-orange-100 flex flex-col sm:flex-row items-center justify-between gap-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="relative w-20 h-20 flex items-center justify-center bg-gradient-to-tr from-orange-500 to-amber-500 text-white rounded-2xl shadow-lg">
+                                <span id="score-number" class="text-3xl font-black">--</span>
+                                <span class="absolute bottom-1 text-[10px] font-bold opacity-85">/ 100</span>
+                            </div>
+                            <div>
+                                <div class="flex items-center space-x-2 mb-1">
+                                    <span id="result-student" class="text-xs bg-orange-100 text-orange-700 px-2.5 py-1 rounded-lg font-bold">未具名同學</span>
+                                    <span id="result-topic" class="text-xs bg-amber-100 text-amber-800 px-2.5 py-1 rounded-lg font-bold">主題：夏日</span>
+                                </div>
+                                <h2 class="text-2xl font-black text-slate-800" id="badge-title">--</h2>
+                                <p class="text-xs text-slate-400 mt-0.5">由多模態大型語言模型依四向度評分，總分為四項平均</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3 no-print">
+                            <button onclick="speakFeedback()" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center space-x-2 border border-indigo-200">
+                                <i class="fa-solid fa-volume-high text-sm"></i>
+                                <span>聆聽語音評語</span>
+                            </button>
+                            <button onclick="window.print()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center space-x-2 border border-slate-200">
+                                <i class="fa-solid fa-print text-sm"></i>
+                                <span>列印評分報告</span>
+                            </button>
+                        </div>
+                    </div>
 
-<style>
-.lim{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.lim .card h3{font-size:18px}
-ol.refs{margin:0;padding-left:0;list-style:none}
-ol.refs li{padding:10px 0 10px 2em;text-indent:-2em;border-bottom:1px solid var(--line);font-size:15px;overflow-wrap:anywhere}
-footer{background:var(--ink);color:#fbefe1;font-size:14px}
-footer .wrap{padding-block:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-footer a{color:var(--amber)}
-</style>
-<section class="band alt" id="feedback"><div class="wrap">
-<h2>使用者回饋：教師試用問卷</h2>
-<p class="lead">請 4 位老師觀看操作示範並試用系統後，以 Google 表單填寫問卷（1～5 分，5＝非常同意，不記名）。</p>
-<div class="card"><div class="scroll"><table class="stab">
-<tr><th>題目</th><th style="width:38%">1～5 分</th><th style="width:10%">平均</th></tr>
-<tr><td>1. 系統的操作流程清楚，不需要說明就能完成評分</td><td><div class="sbar"><i style="width:100%"></i></div></td><td class="sv">5.00</td></tr><tr><td>2. 四個評分向度符合評畫重點</td><td><div class="sbar"><i style="width:100%"></i></div></td><td class="sv">5.00</td></tr><tr><td>3. AI 分數和自己的判斷大致相近</td><td><div class="sbar"><i style="width:85%;background:#2c7fb8"></i></div></td><td class="sv">4.25</td></tr><tr><td>4. 回饋內容具體，不是空泛的稱讚</td><td><div class="sbar"><i style="width:90%"></i></div></td><td class="sv">4.50</td></tr><tr><td>5. 雷達圖和長條圖讓我更快看懂強項與弱項</td><td><div class="sbar"><i style="width:90%"></i></div></td><td class="sv">4.50</td></tr><tr><td>6. 願意在課堂上當作評分參考工具</td><td><div class="sbar"><i style="width:95%"></i></div></td><td class="sv">4.75</td></tr></table></div>
-<p class="cite" style="margin-top:10px">最高：操作流程、四向度規準（皆 5.00）；最低：AI 分數與教師判斷相近（4.25），呼應「AI 只供參考、教師做最終判斷」的設計。</p></div>
-<div class="two" style="margin-top:16px">
-<div class="card"><h3>老師覺得最有幫助</h3><ul><li>「很客觀辨別」</li><li>「快速判斷學生的畫作是否符合主題，提供畫作評語的靈感」</li></ul></div>
-<div class="card"><h3>建議改進 → 我們的調整方向</h3><ul><li>語音朗讀的語速 → 調整語速，讓低年級更容易聽清楚</li><li>介面文字可以再大一點 → 放大介面字級</li></ul></div>
-</div>
-<p class="cite" style="margin-top:12px">限制：本次為小規模初步試用（4 位，任教學段皆填「其他」），正式導入前需要更多國中小美術教師測試，並比對 AI 與教師評分的一致性。</p>
-</div></section>
+                    <!-- Grid: Chart & Metrics -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                        
+                        <!-- Radar Chart Box (col-5) -->
+                        <div class="md:col-span-5 bg-white/90 backdrop-blur-sm rounded-3xl p-6 shadow-xl shadow-orange-500/5 border border-orange-100 flex flex-col justify-between">
+                            <h4 class="text-sm font-bold text-slate-800 mb-4 flex items-center space-x-2">
+                                <i class="fa-solid fa-chart-pie text-orange-500"></i>
+                                <span>四向度評分雷達圖</span>
+                            </h4>
+                            <div class="relative w-full aspect-square flex items-center justify-center">
+                                <canvas id="radarChart"></canvas>
+                            </div>
+                        </div>
 
-<section class="band" id="limits"><div class="wrap">
-<h2>限制與倫理：AI 是輔助，不是裁判</h2>
-<div class="lim">
-<div class="card"><h3>AI 也有偏誤</h3><p>AI 不是絕對客觀，與人類判斷可能有落差（Zheng et al., 2023）。</p></div>
-<div class="card"><h3>人機協作</h3><p>分數只供參考，最終由教師判斷（UNESCO, 2023；對應 B1、B2 迴路）。</p></div>
-<div class="card"><h3>隱私保護</h3><p>只用公開範例測試，不上傳真實學生作品；姓名不送 AI。</p></div>
-<div class="card"><h3>額度與服務變動</h3><p>免費額度有限；開發期間曾遇到原服務商停止提供 Gemma 4、額度用完，因此改用 Gemini。</p></div>
-</div>
-</div></section>
+                        <!-- 4 Dimension Detail Bars (col-7) -->
+                        <div class="md:col-span-7 bg-white/90 backdrop-blur-sm rounded-3xl p-6 shadow-xl shadow-orange-500/5 border border-orange-100 flex flex-col justify-between space-y-4">
+                            <h4 class="text-sm font-bold text-slate-800 flex items-center space-x-2">
+                                <i class="fa-solid fa-list-check text-orange-500"></i>
+                                <span>各向度量化評分</span>
+                            </h4>
+                            
+                            <div class="space-y-3.5">
+                                <!-- Dim 1 -->
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold mb-1">
+                                        <span class="text-slate-700"><i class="fa-solid fa-pen-nib text-orange-500 mr-1.5"></i>線條流暢度 (Line Smoothness)</span>
+                                        <span id="score-line" class="text-orange-600 font-black">-- / 100</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                                        <div id="bar-line" class="bg-gradient-to-r from-orange-500 to-amber-500 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                                    </div>
+                                </div>
 
-<section class="band alt" id="refs"><div class="wrap">
-<h2>參考文獻</h2>
-<ol class="refs">
-<li>Hattie, J., &amp; Timperley, H. (2007). The power of feedback. <i>Review of Educational Research, 77</i>(1), 81–112.</li>
-<li>Kaufman, J. C., Baer, J., Cole, J. C., &amp; Sexton, J. D. (2008). A comparison of expert and nonexpert raters using the consensual assessment technique. <i>Creativity Research Journal, 20</i>(2), 171–178.</li>
-<li>Malouff, J. M., Stein, S. J., Bothma, L. N., Coulter, K., &amp; Emmerton, A. J. (2014). Preventing halo bias in grading the work of university students. <i>Cogent Psychology, 1</i>(1), Article 988937.</li>
-<li>Orwig, W., &amp; Beaty, R. E. (2026). <i>How LLMs see creativity: Zero-shot scoring of visual creativity with interpretable reasoning</i> (arXiv:2606.29672). arXiv.</li>
-<li>Patterson, J. D., Barbot, B., Lloyd-Cox, J., &amp; Beaty, R. E. (2024). AuDrA: An automated drawing assessment platform for evaluating creativity. <i>Behavior Research Methods, 56</i>(4), 3619–3636.</li>
-<li>Runco, M. A., &amp; Jaeger, G. J. (2012). The standard definition of creativity. <i>Creativity Research Journal, 24</i>(1), 92–96.</li>
-<li>UNESCO. (2023). <i>Guidance for generative AI in education and research</i>. UNESCO.</li>
-<li>Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E. P., Zhang, H., Gonzalez, J. E., &amp; Stoica, I. (2023). Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. <i>Advances in Neural Information Processing Systems, 36</i>.</li>
-</ol>
-</div></section>
+                                <!-- Dim 2 -->
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold mb-1">
+                                        <span class="text-slate-700"><i class="fa-solid fa-lightbulb text-amber-500 mr-1.5"></i>畫作創意度 (Creativity)</span>
+                                        <span id="score-creativity" class="text-amber-600 font-black">-- / 100</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                                        <div id="bar-creativity" class="bg-gradient-to-r from-amber-500 to-yellow-500 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                                    </div>
+                                </div>
 
-<footer><div class="wrap"><span>童心藝彩｜多模態生成式 AI 期末專題</span><a href="index.html">← 回到系統</a></div></footer>
+                                <!-- Dim 3 -->
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold mb-1">
+                                        <span class="text-slate-700"><i class="fa-solid fa-bullseye text-emerald-500 mr-1.5"></i>主題契合度 (Theme Relevance)</span>
+                                        <span id="score-theme" class="text-emerald-600 font-black">-- / 100</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                                        <div id="bar-theme" class="bg-gradient-to-r from-emerald-500 to-teal-500 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Dim 4 -->
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold mb-1">
+                                        <span class="text-slate-700"><i class="fa-solid fa-droplet text-rose-500 mr-1.5"></i>色彩與構圖 (Color & Composition)</span>
+                                        <span id="score-color" class="text-rose-600 font-black">-- / 100</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                                        <div id="bar-color" class="bg-gradient-to-r from-rose-500 to-pink-500 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-orange-50/70 border border-orange-100 rounded-2xl p-3 text-[11px] text-slate-600 leading-relaxed">
+                                <i class="fa-solid fa-circle-info text-orange-500 mr-1"></i>
+                                系統將畫作與主題送交多模態大型語言模型（Google Gemini），依固定的四個向度與評分規準進行分析；學生姓名不會傳送給 AI，以減少月暈效應等人為偏誤。AI 分數僅供教師參考，最終評定仍由教師判斷。
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- AI Constructive Feedback Card -->
+                    <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-6 shadow-xl shadow-orange-500/5 border border-orange-100 space-y-4">
+                        <h4 class="text-base font-bold text-slate-800 flex items-center space-x-2">
+                            <i class="fa-solid fa-comments text-orange-500"></i>
+                            <span>AI 回饋與建議</span>
+                        </h4>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Strengths -->
+                            <div class="bg-emerald-50/60 border border-emerald-100 rounded-2xl p-4 space-y-2">
+                                <h5 class="text-xs font-bold text-emerald-800 flex items-center space-x-1.5">
+                                    <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                                    <span>具體優點 (Strengths)</span>
+                                </h5>
+                                <p id="feedback-strengths" class="text-xs text-slate-600 leading-relaxed">--</p>
+                            </div>
+
+                            <!-- Suggestions -->
+                            <div class="bg-amber-50/60 border border-amber-100 rounded-2xl p-4 space-y-2">
+                                <h5 class="text-xs font-bold text-amber-800 flex items-center space-x-1.5">
+                                    <i class="fa-solid fa-lightbulb text-amber-600"></i>
+                                    <span>精進建議 (Suggestions for Growth)</span>
+                                </h5>
+                                <p id="feedback-suggestions" class="text-xs text-slate-600 leading-relaxed">--</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Camera Modal -->
+    <div id="camera-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 class="text-base font-bold text-slate-800 flex items-center space-x-2">
+                    <i class="fa-solid fa-camera text-orange-500"></i>
+                    <span>即時拍照擷取畫作</span>
+                </h3>
+                <button onclick="closeCameraModal()" class="text-slate-400 hover:text-slate-600 text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="relative bg-slate-900 rounded-2xl overflow-hidden aspect-[4/3] flex items-center justify-center">
+                <video id="camera-video" autoplay playsinline class="w-full h-full object-cover"></video>
+                <canvas id="camera-canvas" class="hidden"></canvas>
+            </div>
+            <div class="flex justify-end space-x-3">
+                <button onclick="closeCameraModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">
+                    取消
+                </button>
+                <button onclick="capturePhoto()" class="px-5 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl transition shadow-md shadow-orange-500/20 flex items-center space-x-1.5">
+                    <i class="fa-solid fa-camera"></i>
+                    <span>按下快門拍照</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-6 text-xs text-slate-400 border-t border-orange-100 bg-white/50">
+        童心藝彩：AI 創意圖畫輔助評分與儀表板系統 &copy; 2026 國中小藝文教學輔助專用
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // ===== 模型設定（Google Gemini API） =====
+        const GEMINI_MODEL = "gemini-3.5-flash-lite";
+        const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+
+        let uploadedImageBase64 = null;
+        let radarChartInstance = null;
+        let mediaStream = null;
+        let isBGMPlaying = false;
+        let audioCtx = null;
+        let bgmInterval = null;
+        let toastTimer = null;
+
+        // ===== 記住 API Key（只存在使用者自己的瀏覽器） =====
+        const tokenInput = document.getElementById('hf-token');
+        const rememberBox = document.getElementById('remember-token');
+        try {
+            const saved = localStorage.getItem('gemini_api_key');
+            if (saved) {
+                tokenInput.value = saved;
+                rememberBox.checked = true;
+            }
+        } catch (e) {}
+
+        function syncTokenStorage() {
+            try {
+                if (rememberBox.checked && tokenInput.value.trim()) {
+                    localStorage.setItem('gemini_api_key', tokenInput.value.trim());
+                } else if (!rememberBox.checked) {
+                    localStorage.removeItem('gemini_api_key');
+                }
+            } catch (e) {}
+        }
+        rememberBox.addEventListener('change', syncTokenStorage);
+        tokenInput.addEventListener('change', syncTokenStorage);
+
+        // Toast notification helper
+        function showToast(title, msg, type = 'info') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-msg').innerText = msg;
+
+            const isError = type === 'error';
+            toast.classList.toggle('border-red-500', isError);
+            toast.classList.toggle('border-amber-500', !isError);
+            icon.className = isError ? 'text-red-500 text-xl' : 'text-amber-500 text-xl';
+            icon.innerHTML = isError
+                ? '<i class="fa-solid fa-circle-exclamation"></i>'
+                : '<i class="fa-solid fa-circle-info"></i>';
+
+            toast.classList.remove('translate-x-[120%]');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-x-[120%]');
+            }, isError ? 7000 : 3500);
+        }
+
+        // Handle File Select
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedImageBase64 = e.target.result;
+                    displayPreview(uploadedImageBase64);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function displayPreview(src) {
+            const previewContainer = document.getElementById('preview-container');
+            const uploadPrompt = document.getElementById('upload-prompt');
+            const imgPreview = document.getElementById('image-preview');
+            
+            imgPreview.src = src;
+            uploadPrompt.classList.add('hidden');
+            previewContainer.classList.remove('hidden');
+        }
+
+        function clearImage(event) {
+            event.stopPropagation();
+            event.preventDefault();
+            uploadedImageBase64 = null;
+            document.getElementById('file-input').value = '';
+            document.getElementById('preview-container').classList.add('hidden');
+            document.getElementById('upload-prompt').classList.remove('hidden');
+        }
+
+        // 把圖片縮小並轉成 JPEG，避免檔案太大造成呼叫失敗
+        function compressDataUrl(src, maxSize = 1024, quality = 0.85) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = function() {
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > height && width > maxSize) {
+                        height = height * maxSize / width;
+                        width = maxSize;
+                    } else if (height >= width && height > maxSize) {
+                        width = width * maxSize / height;
+                        height = maxSize;
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#ffffff'; // 透明背景的 PNG 轉成白底
+                    ctx.fillRect(0, 0, width, height);
+                    ctx.drawImage(img, 0, 0, width, height);
+                    resolve(canvas.toDataURL('image/jpeg', quality));
+                };
+                img.onerror = () => reject(new Error('圖片讀取失敗，請換一張圖片試試'));
+                img.src = src;
+            });
+        }
+
+        // Camera Modal Functions
+        async function openCameraModal() {
+            const modal = document.getElementById('camera-modal');
+            const video = document.getElementById('camera-video');
+            modal.classList.remove('hidden');
+            try {
+                mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+                video.srcObject = mediaStream;
+            } catch (err) {
+                showToast('相機錯誤', '無法存取相機裝置，請檢查權限設定。', 'error');
+                modal.classList.add('hidden');
+            }
+        }
+
+        function closeCameraModal() {
+            const modal = document.getElementById('camera-modal');
+            if (mediaStream) {
+                mediaStream.getTracks().forEach(track => track.stop());
+                mediaStream = null;
+            }
+            modal.classList.add('hidden');
+        }
+
+        function capturePhoto() {
+            const video = document.getElementById('camera-video');
+            const canvas = document.getElementById('camera-canvas');
+            canvas.width = video.videoWidth || 640;
+            canvas.height = video.videoHeight || 480;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            uploadedImageBase64 = canvas.toDataURL('image/jpeg');
+            displayPreview(uploadedImageBase64);
+            closeCameraModal();
+            showToast('拍照成功', '已成功擷取學生畫作畫面！');
+        }
+
+        // Web Audio API Gentle BGM
+        function toggleBGM() {
+            const btnText = document.getElementById('bgm-text');
+            const btnIcon = document.getElementById('bgm-icon');
+            
+            if (!isBGMPlaying) {
+                try {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    isBGMPlaying = true;
+                    btnText.innerText = '關閉藝文音樂';
+                    btnIcon.className = 'fa-solid fa-volume-high text-amber-700';
+                    startArtisticBGM();
+                    showToast('音樂已開啟', '正在播放輕柔溫馨的藝文教室背景音樂。');
+                } catch (e) {
+                    showToast('音訊啟動失敗', '瀏覽器阻擋自動播放，請再試一次。');
+                }
+            } else {
+                if (audioCtx) {
+                    audioCtx.close();
+                }
+                if (bgmInterval) clearInterval(bgmInterval);
+                isBGMPlaying = false;
+                btnText.innerText = '開啟藝文音樂';
+                btnIcon.className = 'fa-solid fa-volume-xmark';
+                showToast('音樂已關閉', '已暫停背景音樂。');
+            }
+        }
+
+        function startArtisticBGM() {
+            // Pentatonic / warm chord frequencies
+            const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25]; // C major pentatonic
+            bgmInterval = setInterval(() => {
+                if (!isBGMPlaying || !audioCtx) return;
+                try {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    
+                    const note = notes[Math.floor(Math.random() * notes.length)];
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(note, audioCtx.currentTime);
+
+                    gain.gain.setValueAtTime(0, audioCtx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.04, audioCtx.currentTime + 0.5);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 3.0);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 3.1);
+                } catch(e) {}
+            }, 1200);
+        }
+
+        // ===== 評分提示詞：固定四向度 + 評分規準，只傳主題，不傳學生姓名 =====
+        function buildPrompt(topic) {
+            return `你是一位國中小藝文科老師，正在為學生畫作提供評分參考。本次繪畫主題是「${topic}」。
+
+請依照以下四個向度，各給 0～100 的整數分數，並依作品實際表現拉開分數，不要全部給高分：
+1. lineSmoothness 線條流暢度：線條是否自然、肯定、有控制力。
+2. creativity 畫作創意度：構想、元素組合或表現方式是否新穎、少見、有個人想法。
+3. themeRelevance 主題契合度：畫面內容是否清楚呼應「${topic}」主題。
+4. colorComposition 色彩與構圖：配色是否和諧或有表現力，畫面安排是否有重點與層次。
+
+分數規準：
+- 90～100：該向度表現非常突出
+- 75～89：表現良好
+- 60～74：尚可，有明顯進步空間
+- 0～59：該向度表現不足，或與主題無關
+
+另外請提供：
+- badgeTitle：依作品最大特色給一個 4～8 個字的正向稱號（例如「色彩魔法師」）
+- strengths：用繁體中文寫 2～3 句具體優點，必須指出畫面中實際看得到的元素
+- suggestions：用繁體中文寫 1～2 句具體、可以馬上嘗試的下一步建議
+
+語氣溫暖，適合國中小學生閱讀。如果圖片不是畫作或無法辨識內容，四項分數都給 0，並在 suggestions 說明原因。
+
+只回傳 JSON，不要加任何說明文字或 markdown 符號，格式如下：
+{"lineSmoothness":0,"creativity":0,"themeRelevance":0,"colorComposition":0,"badgeTitle":"","strengths":"","suggestions":""}`;
+        }
+
+        // 從模型回覆中取出 JSON（模型有時會包在 ```json 裡）
+        function parseModelJson(text) {
+            const match = text.match(/\{[\s\S]*\}/);
+            if (!match) throw new Error('AI 回傳的格式無法解析，請再按一次分析');
+            return JSON.parse(match[0]);
+        }
+
+        // 分數檢查：轉成 0～100 的整數
+        function toScore(value) {
+            const n = Math.round(Number(value));
+            if (!Number.isFinite(n)) return 0;
+            return Math.min(100, Math.max(0, n));
+        }
+
+        // ===== 呼叫多模態大型語言模型進行評分 =====
+        async function startAIEvaluation() {
+            const topic = document.getElementById('art-topic').value;
+            const studentName = document.getElementById('student-name').value.trim() || "未具名同學";
+            const token = tokenInput.value.trim();
+            const analyzeBtn = document.getElementById('analyze-btn');
+            const analyzeBtnText = document.getElementById('analyze-btn-text');
+
+            if (!token) {
+                showToast('請先輸入 API Key', '請在「AI 連線設定」輸入 Gemini API Key。', 'error');
+                tokenInput.focus();
+                return;
+            }
+            if (!uploadedImageBase64) {
+                showToast('請先上傳或拍照', '必須提供學生畫作圖像才能進行 AI 分析。', 'error');
+                return;
+            }
+            syncTokenStorage();
+
+            // Show Loading State
+            document.getElementById('empty-state').classList.add('hidden');
+            document.getElementById('dashboard-container').classList.add('hidden');
+            document.getElementById('loading-state').classList.remove('hidden');
+            analyzeBtn.disabled = true;
+            analyzeBtnText.innerText = 'AI 分析中…';
+
+            const loadingTexts = [
+                "AI 正在解析畫作中...",
+                "正在觀察線條與筆觸...",
+                "正在比對主題契合度與創意表現...",
+                "正在整理分數與回饋建議..."
+            ];
+            let step = 0;
+            const loadingInterval = setInterval(() => {
+                step = (step + 1) % loadingTexts.length;
+                document.getElementById('loading-status-text').innerText = loadingTexts[step];
+            }, 2500);
+
+            try {
+                const imageForAI = await compressDataUrl(uploadedImageBase64);
+
+                const response = await fetch(`${GEMINI_API_URL}?key=${encodeURIComponent(token)}`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        contents: [{
+                            role: "user",
+                            parts: [
+                                { text: buildPrompt(topic) },
+                                { inlineData: { mimeType: "image/jpeg", data: imageForAI.split(',')[1] } }
+                            ]
+                        }],
+                        generationConfig: {
+                            temperature: 0.2, // 溫度調低，讓同一張畫的評分更穩定
+                            responseMimeType: "application/json"
+                        }
+                    })
+                });
+
+                const data = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    const msg = data.error?.message || '';
+                    if (response.status === 400 && /API key/i.test(msg)) {
+                        throw new Error('API Key 無效，請確認是否完整貼上 AIza 開頭的金鑰');
+                    }
+                    if (response.status === 403) {
+                        throw new Error('這組 API Key 沒有使用權限，請到 Google AI Studio 重新建立一組');
+                    }
+                    if (response.status === 429) {
+                        throw new Error('免費額度暫時用完或呼叫太頻繁，請等一分鐘再試；若仍失敗，代表今天的額度已用完（台灣時間下午 3～4 點重置）');
+                    }
+                    throw new Error(msg || `伺服器回應錯誤（${response.status}）`);
+                }
+
+                const content = (data.candidates?.[0]?.content?.parts || [])
+                    .map(part => part.text || '')
+                    .join('');
+                if (!content) throw new Error('AI 沒有回傳內容，可能是圖片被安全機制擋下，請換一張再試');
+
+                const raw = parseModelJson(content);
+                const result = {
+                    lineSmoothness: toScore(raw.lineSmoothness),
+                    creativity: toScore(raw.creativity),
+                    themeRelevance: toScore(raw.themeRelevance),
+                    colorComposition: toScore(raw.colorComposition),
+                    badgeTitle: raw.badgeTitle || '用心創作的小畫家',
+                    strengths: raw.strengths || '（AI 未提供）',
+                    suggestions: raw.suggestions || '（AI 未提供）'
+                };
+                // 總分由系統計算：四個向度平均
+                result.totalScore = Math.round(
+                    (result.lineSmoothness + result.creativity + result.themeRelevance + result.colorComposition) / 4
+                );
+
+                document.getElementById('loading-state').classList.add('hidden');
+                document.getElementById('dashboard-container').classList.remove('hidden');
+                renderDashboard(studentName, topic, result);
+                showToast('分析完成', 'AI 評分與回饋已產生，分數僅供教師參考。');
+
+            } catch (err) {
+                console.error(err);
+                document.getElementById('loading-state').classList.add('hidden');
+                document.getElementById('empty-state').classList.remove('hidden');
+                showToast('分析失敗', err.message || '發生未知錯誤，請稍後再試。', 'error');
+            } finally {
+                clearInterval(loadingInterval);
+                analyzeBtn.disabled = false;
+                analyzeBtnText.innerText = '開始 AI 輔助評分與分析';
+            }
+        }
+
+        function renderDashboard(studentName, topic, data) {
+            document.getElementById('result-student').innerText = studentName;
+            document.getElementById('result-topic').innerText = `主題：${topic}`;
+            document.getElementById('score-number').innerText = data.totalScore;
+            document.getElementById('badge-title').innerText = data.badgeTitle;
+
+            document.getElementById('score-line').innerText = `${data.lineSmoothness} / 100`;
+            document.getElementById('bar-line').style.width = `${data.lineSmoothness}%`;
+
+            document.getElementById('score-creativity').innerText = `${data.creativity} / 100`;
+            document.getElementById('bar-creativity').style.width = `${data.creativity}%`;
+
+            document.getElementById('score-theme').innerText = `${data.themeRelevance} / 100`;
+            document.getElementById('bar-theme').style.width = `${data.themeRelevance}%`;
+
+            document.getElementById('score-color').innerText = `${data.colorComposition} / 100`;
+            document.getElementById('bar-color').style.width = `${data.colorComposition}%`;
+
+            document.getElementById('feedback-strengths').innerText = data.strengths;
+            document.getElementById('feedback-suggestions').innerText = data.suggestions;
+
+            // Render Radar Chart
+            renderRadarChart([data.lineSmoothness, data.creativity, data.themeRelevance, data.colorComposition]);
+        }
+
+        function renderRadarChart(scores) {
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            if (radarChartInstance) {
+                radarChartInstance.destroy();
+            }
+
+            radarChartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['線條流暢度', '畫作創意度', '主題契合度', '色彩與構圖'],
+                    datasets: [{
+                        label: '評分指標',
+                        data: scores,
+                        backgroundColor: 'rgba(249, 115, 22, 0.2)',
+                        borderColor: '#ea580c',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#ea580c',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#ea580c'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 100,
+                            angleLines: { color: 'rgba(0, 0, 0, 0.08)' },
+                            grid: { color: 'rgba(0, 0, 0, 0.08)' },
+                            pointLabels: {
+                                font: { size: 12, weight: 'bold', family: 'Noto Sans TC' },
+                                color: '#334155'
+                            },
+                            ticks: {
+                                display: false,
+                                stepSize: 20
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        // Text-to-Speech Feedback Reader
+        function speakFeedback() {
+            if (!('speechSynthesis' in window)) {
+                showToast('不支援語音', '您的瀏覽器不支援語音合成功能。', 'error');
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+            const studentName = document.getElementById('result-student').innerText;
+            const badge = document.getElementById('badge-title').innerText;
+            const strengths = document.getElementById('feedback-strengths').innerText;
+            const suggestions = document.getElementById('feedback-suggestions').innerText;
+            
+            const textToSpeech = `${studentName}同學你好，你的作品獲得了「${badge}」的稱號。具體優點是：${strengths}。給你的精進建議是：${suggestions}。請繼續保持對藝術的熱情！`;
+            
+            const utterance = new SpeechSynthesisUtterance(textToSpeech);
+            utterance.lang = 'zh-TW';
+            utterance.rate = 0.95;
+            utterance.pitch = 1.1;
+
+            window.speechSynthesis.speak(utterance);
+            showToast('開始朗讀', '正在以溫和語調為您朗讀評語...');
+        }
+    </script>
 </body>
 </html>
